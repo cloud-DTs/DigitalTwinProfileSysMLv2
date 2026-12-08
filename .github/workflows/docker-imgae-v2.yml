@@ -2,7 +2,7 @@ name: Build and push Docker image v2
 
 on:
   push:
-    branches: [main, master]
+    branches: [newVersion2]
     tags: ['v2.*']
   workflow_dispatch:
 
@@ -20,7 +20,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-
+      # ghcr.io requires lowercase image names, v2 gets its own image
       - name: Set image name
         run: echo "IMAGE_NAME=${GITHUB_REPOSITORY,,}-v2" >> "$GITHUB_ENV"
 
