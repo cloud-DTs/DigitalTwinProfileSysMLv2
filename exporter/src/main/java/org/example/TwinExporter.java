@@ -17,7 +17,10 @@ import org.example.Model.Condition.ConditionUsage;
 import org.example.Model.Entity.EntityUsage;
 import org.example.Model.Enums.EnumAttributeDataType;
 import org.example.Model.Enums.EnumComparisonOperator;
-import org.example.Model.Enums.EnumFeedbackTopicType;
+import org.example.Model.Strategy.FeedBack.AttributeFeedBackUsage;
+import org.example.Model.Strategy.FeedBack.ComponentFeedBackUsage;
+import org.example.Model.Strategy.FeedBack.ExternalFeedBackUsage;
+import org.example.Model.Strategy.FeedBack.FeedBackUsage;
 import org.example.Model.Strategy.StrategyActionUsage;
 import org.example.Model.Twin.TwinCoreApi;
 
@@ -187,21 +190,47 @@ public class TwinExporter {
 		node.put("functionName", action.getName());
 		node.put("external", Boolean.TRUE.equals(literal(Optional.of(action.getExternal())).orElse(false)));
 
-		EnumFeedbackTopicType feedbackType = action.getFeedbackTopicType().flatMap(f -> f.getValue()).orElse(EnumFeedbackTopicType.NOFEEDBACK);
-		if (feedbackType != EnumFeedbackTopicType.NOFEEDBACK) {
-			ObjectNode feedback = node.putObject("feedback");
-			feedback.put("type", "mqtt");
-			action.getComponentTopic().flatMap(topic -> topic.getReference()).ifPresent(component -> feedback.put("iotDeviceId", id(component)));
-			literal(action.getExternalTopic()).map(String::valueOf).filter(topic -> !topic.isEmpty()).ifPresent(topic -> feedback.put("topic", topic));
-			Optional<JsonNode> payload = literal(action.getCustomPayload()).map(String::valueOf).map(raw -> parsePayload(action, raw));
-			feedback.set("payload", payload.orElse(json.getNodeFactory().textNode("action-result")));
-		}
+		action.getFeedback().ifPresent(feedback -> node.set("feedback", feedback(action, feedback)));
 
 		node.set("inputParameters", parameters(action, action.getInputParameters(), "inputParameters"));
 		node.set("outputParameters", parameters(action, action.getOutputParameters(), "outputParameters"));
 		return node;
 	}
+	// the class of the feedback decides its type and target
+	private ObjectNode feedback(StrategyActionUsage action, FeedBackUsage<?, ?> feedback) {
+		ObjectNode node = json.createObjectNode();
+		Optional<JsonNode> payload = literal(feedback.getCustomPayload()).map(String::valueOf).map(raw -> parsePayload(action, raw));
+		node.set("payload", payload.orElse(json.getNodeFactory().textNode("action-result")));
 
+		if (feedback instanceof ComponentFeedBackUsage component) {
+			ComponentUsage target = component.getComponentTopic().getReference()
+					.orElseThrow(() -> new IllegalArgumentException("componentTopic of strategy action '%s' references no component".formatted(action.getName())));
+			node.put("type", "mqtt");
+			node.put("iotDeviceId", id(target));
+		} else if (feedback instanceof ExternalFeedBackUsage external) {
+			String topic = literal(Optional.of(external.getExternalTopic())).map(String::valueOf).filter(t -> !t.isEmpty())
+					.orElseThrow(() -> new IllegalArgumentException("externalTopic of strategy action '%s' is empty".formatted(action.getName())));
+			node.put("type", "mqtt");
+			node.put("topic", topic);
+		} else if (feedback instanceof AttributeFeedBackUsage attribute) {
+			MeasureAttributeUsage<?, ?> target = attribute.getAttributeTopic().getReference()
+					.orElseThrow(() -> new IllegalArgumentException("attributeTopic of strategy action '%s' references no attribute".formatted(action.getName())));
+			node.put("type", "attribute");
+			node.put("iotDeviceId", deviceIdOf(target));
+			node.put("attribute", target.getName());
+		} else {
+			throw new IllegalArgumentException("Unknown feedback %s of strategy action '%s'".formatted(feedback.getClass().getSimpleName(), action.getName()));
+		}
+		return node;
+	}
+
+	private String deviceIdOf(MeasureAttributeUsage<?, ?> attribute) {
+		AbstractType<?, ?> parent = attribute.getParent().orElseThrow();
+		if (ComponentUsage.class.isInstance(parent)) {
+			return id(parent);
+		}
+		return constComponentId(EntityUsage.class.cast(parent));
+	}
 	private ArrayNode parameters(StrategyActionUsage action, List<? extends MeasureReferenceUsage> parameters, String slotName) {
 		ArrayNode result = json.createArrayNode();
 		for (MeasureReferenceUsage parameter : parameters) {
