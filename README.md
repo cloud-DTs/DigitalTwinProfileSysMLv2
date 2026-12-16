@@ -31,6 +31,9 @@ python main.py ./models/MGrid.sysml ./models/shared/ -o ./deploy
 
 On the first run `main.py` builds the exporter in `exporter/` with Maven. Maven downloads the library and its dependencies once; later runs only start the exporter.
 
+Models using `feedbackTopicType` (library 1.x) need `ghcr.io/cloud-dts/digitaltwinprofilesysmlv2:v1.1.1`; this tag is frozen and no longer updated.
+Models with typed feedback (library 2.x) use `ghcr.io/cloud-dts/digitaltwinprofilesysmlv2:latest` or a pinned `sha-…` tag from `main`.
+
 # Output
 
 Every twin (`#Twin def`) gets its own folder, named after the id of the twin. `twins.json` lists all twins of the run:
