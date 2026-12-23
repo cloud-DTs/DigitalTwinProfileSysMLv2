@@ -31,9 +31,14 @@ public class Main {
 
 	private static final String SHARED_TYPES_FLAG = "--shared-component-types";
 
+	private static final String STANDARD_ONLY_FLAG = "--standard-only";
+
 	public static void main(String[] args) throws IOException, SemanticException {
 		boolean sharedComponentTypes = Arrays.asList(args).contains(SHARED_TYPES_FLAG);
-		String[] positional = Arrays.stream(args).filter(a -> !a.equals(SHARED_TYPES_FLAG)).toArray(String[]::new);
+		boolean standardOnly = Arrays.asList(args).contains(STANDARD_ONLY_FLAG);
+		String[] positional = Arrays.stream(args)
+				.filter(a -> !a.equals(SHARED_TYPES_FLAG) && !a.equals(STANDARD_ONLY_FLAG))
+				.toArray(String[]::new);
 		if (positional.length < 2) {
 			throw new IllegalArgumentException("Usage: [" + SHARED_TYPES_FLAG + "] <outputDir> <sysml file or directory>...");
 		}
@@ -41,6 +46,11 @@ public class Main {
 		Path outputDir = Path.of(positional[0]);
 		String[] modelPaths = Arrays.copyOfRange(positional, 1, positional.length);
 		ResultConverter result = new DTLibraryParser().parse(modelPaths);
+		if (standardOnly) {
+			// Only SysMLv2 validation (parse throws on errors); no twin export.
+			System.out.println("Validation passed");
+			return;
+		}
 		ObjectMapper json = new ObjectMapper();
 		ObjectWriter writer = json.writer(prettyPrinter());
 		TwinExporter exporter = new TwinExporter(json, new ShortUuid(), new ConstValue(), sharedComponentTypes);

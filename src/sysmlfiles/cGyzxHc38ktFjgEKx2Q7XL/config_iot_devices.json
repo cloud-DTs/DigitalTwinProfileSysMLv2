@@ -1,0 +1,56 @@
+[
+    {
+        "id": "NcAaBPg5DVRsCNC74v9Rfi",
+        "properties": [
+            {
+                "name": "temperature",
+                "dataType": "DOUBLE"
+            },
+            {
+                "name": "imFederated",
+                "dataType": "STRING"
+            }
+        ]
+    },
+    {
+        "id": "57hrAys6ewDZqz3a4rH3qhconst_component",
+        "properties": [
+            {
+                "name": "abstractName",
+                "dataType": "STRING",
+                "initValue": "TwinB"
+            },
+            {
+                "name": "abstractAttribute",
+                "dataType": "DOUBLE"
+            }
+        ]
+    },
+    {
+        "id": "Pk8WyodNuAGGuX2CNtCAnL",
+        "properties": [
+            {
+                "name": "temperature",
+                "dataType": "DOUBLE"
+            },
+            {
+                "name": "imFederated",
+                "dataType": "STRING"
+            }
+        ]
+    },
+    {
+        "id": "CdTREQns3yy3e9dpGc6P32const_component",
+        "properties": [
+            {
+                "name": "abstractName",
+                "dataType": "STRING",
+                "initValue": "TwinA"
+            },
+            {
+                "name": "abstractAttribute",
+                "dataType": "DOUBLE"
+            }
+        ]
+    }
+]

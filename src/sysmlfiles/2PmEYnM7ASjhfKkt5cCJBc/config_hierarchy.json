@@ -1,0 +1,19 @@
+[
+    {
+        "id": "Avxtcf4hXRZU5vL82nxvcM",
+        "type": "entity",
+        "name": "testEntity",
+        "children": [
+            {
+                "type": "component",
+                "name": "sensor",
+                "iotDeviceId": "986bqrKnDPY4q6nG4AKCDu"
+            },
+            {
+                "iotDeviceId": "Avxtcf4hXRZU5vL82nxvcMconst_component",
+                "type": "component",
+                "name": "testEntityconst_component"
+            }
+        ]
+    }
+]

@@ -1,0 +1,18 @@
+[
+    {
+        "condition": "TkccLM6QcW6QWNXsHD94wP.sensor.temperature > TkccLM6QcW6QWNXsHD94wP.testEntityconst_component.threshold",
+        "action": {
+            "type": "lambda",
+            "pathToCode": "/pipeline/code/twin_experiment/trigger",
+            "functionName": "testStrategy",
+            "external": false,
+            "feedback": {
+                "payload": "action-result",
+                "type": "mqtt",
+                "iotDeviceId": "3dudyeu6X455nVjDZzJNaw"
+            },
+            "inputParameters": [ ],
+            "outputParameters": [ ]
+        }
+    }
+]

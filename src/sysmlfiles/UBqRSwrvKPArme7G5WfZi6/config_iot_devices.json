@@ -1,0 +1,25 @@
+[
+    {
+        "id": "4tCj6Bv9aNUiacRp3eB4aj",
+        "properties": [
+            {
+                "name": "temperature",
+                "dataType": "DOUBLE"
+            },
+            {
+                "name": "imFederated",
+                "dataType": "STRING"
+            }
+        ]
+    },
+    {
+        "id": "XTZT246DAa99Ukf38XtqdHconst_component",
+        "properties": [
+            {
+                "name": "threshold",
+                "dataType": "DOUBLE",
+                "initValue": 20.0
+            }
+        ]
+    }
+]

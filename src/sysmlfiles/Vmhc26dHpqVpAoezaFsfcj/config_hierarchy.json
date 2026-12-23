@@ -1,0 +1,19 @@
+[
+    {
+        "id": "TkccLM6QcW6QWNXsHD94wP",
+        "type": "entity",
+        "name": "testEntity",
+        "children": [
+            {
+                "type": "component",
+                "name": "sensor",
+                "iotDeviceId": "3dudyeu6X455nVjDZzJNaw"
+            },
+            {
+                "iotDeviceId": "TkccLM6QcW6QWNXsHD94wPconst_component",
+                "type": "component",
+                "name": "testEntityconst_component"
+            }
+        ]
+    }
+]

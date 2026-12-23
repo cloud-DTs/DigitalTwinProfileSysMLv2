@@ -1,0 +1,29 @@
+[
+    {
+        "id": "ERtogrA8n6BCRPAXzALmU5",
+        "properties": [
+            {
+                "name": "temperature",
+                "dataType": "DOUBLE"
+            },
+            {
+                "name": "imFederated",
+                "dataType": "STRING"
+            }
+        ]
+    },
+    {
+        "id": "jGDKKZc7AuM87pPmjfNJN7const_component",
+        "properties": [
+            {
+                "name": "abstractName",
+                "dataType": "STRING",
+                "initValue": "TwinA"
+            },
+            {
+                "name": "abstractAttribute",
+                "dataType": "DOUBLE"
+            }
+        ]
+    }
+]
